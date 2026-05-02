@@ -26,13 +26,11 @@
 </div>
 
 <script>
-// Load Plotly dynamically so it works in any embed context
 (function() {
   var script = document.createElement('script');
   script.src = 'https://cdn.plot.ly/plotly-2.27.0.min.js';
   script.onload = initPlot;
   script.onerror = function() {
-    // Fallback mirror
     var s2 = document.createElement('script');
     s2.src = 'https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly.min.js';
     s2.onload = initPlot;
@@ -78,7 +76,7 @@ function initPlot() {
       cmin: -1, cmax: 1,
       width: 4,
       colorbar: {
-        title: { text: 'Im(u)', side: 'right', font: { size: 11, family: 'Georgia' } },
+        title: { text: 'Im(u)', side: 'right', font: { size: 16, family: 'Georgia' } },
         thickness: 14,
         len: 0.6,
         tickvals: [-1, -0.5, 0, 0.5, 1],
@@ -89,7 +87,7 @@ function initPlot() {
           (imax*Math.pow(0.5,1/p)).toFixed(3),
           imax.toFixed(3)
         ],
-        tickfont: { size: 10, family: 'Georgia' }
+        tickfont: { size: 16, family: 'Georgia' }
       }
     },
     hovertemplate: 'Im(u): %{text:.4f}<extra></extra>',
@@ -100,7 +98,7 @@ function initPlot() {
     type: 'scatter3d',
     mode: 'lines',
     x: refX, y: refY, z: new Array(refX.length).fill(0),
-    line: { color: '#9ca3af', width: 1.5, dash: 'dash' },
+    line: { color: '#9ca3af', width: 4.5, dash: 'dash' },
     hoverinfo: 'skip',
     showlegend: false
   };
@@ -111,9 +109,15 @@ function initPlot() {
     margin: { l: 0, r: 0, t: 10, b: 0 },
     scene: {
       bgcolor: '#f8f7f4',
-      xaxis: { title: '', showgrid: true, gridcolor: '#ddd', zeroline: false, showticklabels: false },
-      yaxis: { title: '', showgrid: true, gridcolor: '#ddd', zeroline: false, showticklabels: false },
-      zaxis: { title: 'Im(u)', titlefont: { size: 11, family: 'Georgia' }, showgrid: true, gridcolor: '#ddd', tickfont: { size: 9 } },
+      xaxis: { title: '', showgrid: true, gridcolor: '#ddd', zeroline: false, showticklabels: false, tickfont: { size: 16 } },
+      yaxis: { title: '', showgrid: true, gridcolor: '#ddd', zeroline: false, showticklabels: false, tickfont: { size: 16 } },
+      zaxis: {
+        title: 'Im(u)',
+        titlefont: { size: 16, family: 'Georgia' },
+        showgrid: true,
+        gridcolor: '#ddd',
+        tickfont: { size: 16, family: 'Georgia' }
+      },
       camera: { eye: { x: 1.4, y: 1.0, z: 0.8 } },
       aspectmode: 'cube'
     },
